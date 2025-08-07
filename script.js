@@ -84,3 +84,29 @@ const items = [
     img: "./img/12.jpeg",
   },
 ];
+
+const shopItemsContainer = document.getElementById('shop-items');
+const itemTemplate = document.getElementById('item-template').content;
+
+function renderItems(items) {
+  items.forEach(item => {
+    const itemElement = document.importNode(itemTemplate, true);
+
+    itemElement.querySelector('img').src = item.img;
+    itemElement.querySelector('h1').textContent = item.title;
+    itemElement.querySelector('p').textContent = item.description;
+    itemElement.querySelector('.price').textContent = `${item.price} ₽`;
+
+    const tagsContainer = itemElement.querySelector('.tags');
+    item.tags.forEach(tag => {
+      const tagElement = document.createElement('div');
+      tagElement.className = 'tag';
+      tagElement.textContent = tag;
+      tagsContainer.appendChild(tagElement);
+    });
+
+    shopItemsContainer.appendChild(itemElement);
+  });
+}
+
+renderItems(items);
